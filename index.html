@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Yuta Okkotsu | Phạn Nhân JJK - Trang Thông Tin & Sự Thật</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0b0f;
+            color: #edeef2;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a05e3a;
+            border-radius: 10px;
+        }
+
+        /* header + hero */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            background: linear-gradient(145deg, #03020a 0%, #0f0c1f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            overflow: hidden;
+            border-bottom: 3px solid #c57c44;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.pinimg.com/originals/9a/3b/63/9a3b63c4b58e6e1a6bc2fe93fb1e3a0b.png');
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0.15;
+            pointer-events: none;
+            filter: blur(1.5px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5cf9f, #e5965e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .hero .sub {
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+            font-weight: 400;
+            color: #cdcddf;
+            border-top: 1px solid rgba(197, 124, 68, 0.5);
+            display: inline-block;
+            padding-top: 0.7rem;
+        }
+
+        .hero p {
+            margin-top: 1.2rem;
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.4rem;
+            border-radius: 40px;
+        }
+
+        .btn-group {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #2c241a;
+            border: 1px solid #c57c44;
+            color: #ffdfb3;
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #c57c44;
+            border-color: #ffbc7a;
+            color: #0a0502;
+        }
+
+        .btn-primary:hover {
+            background: #e29457;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -5px rgba(197,124,68,0.4);
+        }
+
+        .btn-outline:hover {
+            background: #c57c4422;
+            transform: translateY(-2px);
+        }
+
+        /* container chung */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            border-left: 5px solid #c57c44;
+            padding-left: 1rem;
+            display: inline-block;
+        }
+
+        /* facts grid */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .fact-card {
+            background: #13111c;
+            border-radius: 28px;
+            padding: 1.6rem;
+            transition: all 0.25s;
+            border: 1px solid #2a2533;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.4);
+        }
+
+        .fact-card:hover {
+            border-color: #c57c44;
+            transform: translateY(-6px);
+            background: #171423;
+        }
+
+        .fact-icon {
+            font-size: 2.2rem;
+            color: #e5965e;
+            margin-bottom: 1rem;
+        }
+
+        .fact-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .fact-card p {
+            color: #cbcbd9;
+        }
+
+        /* timeline / background */
+        .bio-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #0f0d16;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #2e283b;
+        }
+
+        .bio-text {
+            flex: 2;
+        }
+
+        .bio-text p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .quote-block {
+            flex: 1;
+            background: #1a1725;
+            padding: 1.8rem;
+            border-radius: 1.8rem;
+            border-left: 4px solid #c57c44;
+            font-style: italic;
+        }
+
+        .quote-block i {
+            font-size: 1.5rem;
+            color: #c57c44;
+            opacity: 0.7;
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* kỹ thuật đặc biệt */
+        .techniques {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-item {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(145deg, #12101c, #0b0912);
+            border-radius: 30px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #c57c4455;
+        }
+
+        .tech-item i {
+            font-size: 2.5rem;
+            color: #e7a26b;
+            margin-bottom: 0.8rem;
+        }
+
+        .gallery-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-card {
+            background: #1f1b2b;
+            border-radius: 24px;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 24px;
+            transition: 0.2s;
+            border: 1px solid #2f2a3b;
+        }
+
+        .gallery-card:hover {
+            transform: scale(0.98);
+            border-color: #b97f4b;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: #000000aa;
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #08070e;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #2c2538;
+            font-size: 0.85rem;
+            color: #9f9bb5;
+        }
+
+        @media (max-width: 720px) {
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .bio-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>Yuta Okkotsu</h1>
+        <div class="sub">✨ Chú thuật sư đặc cấp · Di sản của Gojo ✨</div>
+        <p>Người mang lời nguyền của Rika, tình yêu thuần khiết hóa thành sức mạnh. Yuta — tia sáng đen tối nhưng đầy nhân tính trong Jujutsu Kaisen.</p>
+        <div class="btn-group">
+            <a href="#facts" class="btn btn-primary"><i class="fas fa-star"></i> Sự thật thú vị</a>
+            <a href="#about" class="btn btn-outline"><i class="fas fa-book-open"></i> Tiểu sử</a>
+            <a href="#tech" class="btn btn-outline"><i class="fas fa-fist-raised"></i> Kỹ thuật</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Phần SỰ THẬT -->
+        <section id="facts">
+            <span class="section-title"><i class="fas fa-lightbulb" style="margin-right: 10px;"></i> Sự thật về Yuta</span>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-dragon"></i></div>
+                    <h3>Hậu duệ vĩ đại</h3>
+                    <p>Yuta là hậu duệ xa của Sugawara no Michizane — một trong ba linh hồn vĩ đại nhất lịch sử Nhật Bản, cũng là tổ tiên của Gojo Satoru.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-heart-broken"></i></div>
+                    <h3>Lời nguyền tình yêu</h3>
+                    <p>Lời nguyền mạnh nhất đến từ chính tình cảm. Rika chính là lời nguyền do Yuta vô thức tạo ra, nhưng sau đó được giải thoát bằng tình yêu đích thực.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Tiến bộ thần tốc</h3>
+                    <p>Chỉ trong 1 năm tập luyện dưới trướng Gojo, Yuta đã đạt cấp độ đặc cấp — điều mà hầu hết thuật sĩ không làm được cả đời.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-globe-asia"></i></div>
+                    <h3>Năng lực copy</h3>
+                    <p>Nhờ Rika, Yuta có khả năng sao chép kỹ thuật chú thuật của người khác chỉ cần chứng kiến — biến cậu thành một trong những chiến binh đa năng nhất.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-hand-peace"></i></div>
+                    <h3>Đòn tấn công đặc biệt</h3>
+                    <p>“Love Beam” là tuyệt kỹ riêng: tập trung năng lượng tích cực và tình yêu — hoàn toàn đối lập với năng lượng tiêu cực của lời nguyền.</p>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-icon"><i class="fas fa-users"></i></div>
+                    <h3>Lãnh đạo bẩm sinh</h3>
+                    <p>Trong arc "Thiền viện Cổ Đổng", Yuta chứng tỏ khả năng chiến thuật và lãnh đạo tập thể khi đối đầu hàng loạt kẻ địch nguy hiểm.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tiểu sử + thông tin nhân vật -->
+        <section id="about">
+            <span class="section-title"><i class="fas fa-user-ninja"></i> Hành trình & Câu chuyện</span>
+            <div class="bio-content">
+                <div class="bio-text">
+                    <p><strong>Yuta Okkotsu (🟣 乙骨憂太)</strong> – nhân vật chính của tiền truyện <strong>Jujutsu Kaisen 0</strong>. Ban đầu là một học sinh cô độc, bị lời nguyền của người bạn thời thơ ấu – Rika Orimoto ám ảnh. Sau khi gặp Satoru Gojo, Yuta gia nhập trường Cao Trung Chú Thuật Tokyo để học cách kiểm soát sức mạnh và cứu Rika khỏi lời nguyền.</p>
+                    <p>Với lượng chú lực khổng lồ và khả năng sao chép vô song, cậu nhanh chóng leo lên hàng ngũ các phù thủy đặc cấp. Trong trận chiến tại Shinjuku ngày 24/12, Yuta đã đánh bại Suguru Geto, giải phóng linh hồn Rika đồng thời khẳng định bản lĩnh.</p>
+                    <p>Hiện tại (manga arc mới), Yuta trở về từ châu Phi, sở hữu vô số kỹ thuật mới, trở thành trụ cột mạnh mẽ nhất bên cạnh Hakari, Maki và những người khác. Dù mạnh mẽ, Yuta vẫn giữ tấm lòng nhân hậu và quyết tâm bảo vệ những người cậu yêu thương.</p>
+                </div>
+                <div class="quote-block">
+                    <i class="fas fa-quote-left"></i>
+                    <div class="quote-text">“Tôi không muốn sống mà hối hận vì đã không làm gì. Đây là lời tỏ tình cuối cùng của tôi dành cho Rika.”</div>
+                    <div style="margin-top: 12px; font-style: normal; font-weight: 500;">— Yuta Okkotsu, <br>trước trận chiến cuối cùng với Geto.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kỹ thuật đặc biệt -->
+        <section id="tech">
+            <span class="section-title"><i class="fas fa-magic"></i> Chú thuật & khả năng</span>
+            <div class="techniques">
+                <div class="tech-item">
+                    <i class="fas fa-copy"></i>
+                    <h3>Chế Ngự · Sao chép</h3>
+                    <p>Rika lưu trữ và tái tạo kỹ thuật chú thuật Yuta đã tiếp xúc. Cực kỳ linh hoạt.</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Chú Lực cuồn cuộn</h3>
+                    <p>Lượng chú lực vô biên, vượt xa một đặc cấp bình thường. Có thể gia cường thể chất lẫn đối phương.</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Love Beam</h3>
+                    <p>Chùm năng lượng xuất phát từ ràng buộc tình yêu, sức mạnh hủy diệt cực cao.</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-shield-virus"></i>
+                    <h3>Đảo Ngược Chú Thuật</h3>
+                    <p>Thành thạo kỹ thuật hồi phục — có thể chữa lành vết thương chí mạng cho bản thân và đồng đội.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hình ảnh / gallery (đại diện) -->
+        <section>
+            <span class="section-title"><i class="fas fa-images"></i> Khoảnh khắc biểu tượng</span>
+            <div class="gallery-mini">
+                <div class="gallery-card" style="background-image: linear-gradient(0deg, #00000099, #00000099), url('https://wallpapercave.com/wp/wp8877360.jpg'); background-size: cover;">
+                    <div class="gallery-label">⚡ Yuta & Rika</div>
+                </div>
+                <div class="gallery-card" style="background-image: linear-gradient(0deg, #00000099, #00000099), url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/04f0e9ef-e0a7-45dc-a0e0-1add81e9e9de/dfy5hmy-b3067a6c-dced-4f2c-b2e2-7cf33a47b4df.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzA0ZjBlOWVmLWUwYTctNDVkYy1hMGUwLTFhZGQ4MWU5ZTlkZVwvZGZ5NWhteS1iMzA2N2E2Yy1kY2VkLTRmMmMtYjJlMi03Y2YzM2E0N2I0ZGYuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.YPTGtV92C7Q2C4wQ19CJQwDnG1HztRwbQ4s7MhMkUZY'); background-size: cover;">
+                    <div class="gallery-label">🗡️ Chú thuật đặc cấp</div>
+                </div>
+                <div class="gallery-card" style="background-image: linear-gradient(0deg, #00000099, #00000099), url('https://static.wikia.nocookie.net/jujutsu-kaisen/images/0/0d/Yuta_Okkotsu_%28Volume_0%29.png/revision/latest?cb=20211030215746'); background-size: cover;">
+                    <div class="gallery-label">📖 Phiên bản 0</div>
+                </div>
+                <div class="gallery-card" style="background-image: linear-gradient(0deg, #00000099, #00000099), url('https://i.pinimg.com/736x/95/0e/da/950eda55ed1e5f85a4ab55916bbd0b1b.jpg'); background-size: cover;">
+                    <div class="gallery-label">🔥 Chiến binh tương lai</div>
+                </div>
+            </div>
+            <p style="text-align: center; font-size: 0.85rem; margin-top: 1rem; opacity: 0.7;">* Hình ảnh minh họa dành cho người hâm mộ — Yuta trong các dấu mốc quan trọng</p>
+        </section>
+
+        <!-- Thêm vài sự kiện / trích dẫn thú vị -->
+        <section style="background: #0c0b14; border-radius: 2rem; padding: 1.8rem;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+                <div style="flex:1">
+                    <h3><i class="fas fa-trophy"></i> Thành tích nổi bật</h3>
+                    <ul style="margin-top: 1rem; list-style: none;">
+                        <li style="margin-bottom: 10px;">✔️ Tiêu diệt hơn 1000 lời nguyền trong nhiệm vụ đặc cấp</li>
+                        <li style="margin-bottom: 10px;">✔️ Đánh bại Suguru Geto – một trong bốn pháp sư mạnh nhất lịch sử</li>
+                        <li style="margin-bottom: 10px;">✔️ Có thể hóa giải lời nguyền cấp vương</li>
+                    </ul>
+                </div>
+                <div style="flex:1">
+                    <h3><i class="fas fa-heart"></i> Mối quan hệ</h3>
+                    <ul style="margin-top: 1rem; list-style: none;">
+                        <li style="margin-bottom: 8px;"><i class="fas fa-user-friends"></i> <strong>Gojo Satoru:</strong> người thầy định hướng và luôn tin tưởng</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-user-astronaut"></i> <strong>Maki Zenin:</strong> đồng đội thân thiết và cùng chiến đấu</li>
+                        <li style="margin-bottom: 8px;"><i class="fas fa-ghost"></i> <strong>Rika Orimoto:</strong> lời nguyền thiêng liêng và cũng là tình yêu đích thực</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p><i class="fas fa-crown"></i> Fan site dành riêng cho Yuta Okkotsu — từ trái tim của những người yêu JJK <i class="fas fa-crown"></i></p>
+    <p style="margin-top: 8px;">Dữ liệu và sự thật dựa trên manga và anime Jujutsu Kaisen / Jujutsu Kaisen 0. Phi thương mại, chỉ để tri ân nhân vật.</p>
+    <p style="margin-top: 12px;">✨ “Tình yêu là lời nguyền ngọt ngào nhất.” ✨</p>
+</footer>
+
+</body>
+  </html>
